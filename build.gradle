@@ -1,0 +1,65 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = 'fakeplayers'
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/fakeplayers.classtweaker')
+    mods {
+        create('fakeplayers') {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'fakeplayers-test'
+        enableGameTests = true
+        enableClientGameTests = true
+        eula = false
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // ./gradlew runGameTest -PcompatJar=path/to/mod.jar runs the tests with another mod loaded
+    if (project.hasProperty('compatJar')) {
+        localRuntime files(project.property('compatJar'))
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = 'UTF-8'
+}
+
+// ./gradlew runClientGameTest -PtestServer=localhost:25599 has the client join that server instead of a world of its own
+if (project.hasProperty('testServer')) {
+    loom.runs.named('clientGameTest') {
+        vmArg "-Dfakeplayers.testServer=${project.property('testServer')}"
+    }
+}

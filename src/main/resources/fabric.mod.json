@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "fakeplayers",
+  "version": "${version}",
+  "name": "Custom Fake Players",
+  "description": "Server-side players with real accounts' UUIDs and skins, simulated ping, movement and AI chat.",
+  "authors": ["GoonerServer"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.goonerserver.fakeplayers.FakePlayersMod"]
+  },
+  "mixins": ["fakeplayers.mixins.json"],
+  "accessWidener": "fakeplayers.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "fakeplayers-test",
+  "version": "1.0.0",
+  "name": "Custom Fake Players Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["dev.goonerserver.fakeplayers.FakePlayerTests"],
+    "fabric-client-gametest": ["dev.goonerserver.fakeplayers.FakePlayerClientTest"]
+  },
+  "mixins": ["fakeplayers-test.mixins.json"],
+  "depends": {
+    "fakeplayers": "*"
+  }
+}
